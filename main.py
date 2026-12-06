@@ -36,6 +36,10 @@ def main() -> None:
     with open(OUTPUT_PATH, "rb") as f:
         assert f.read() == encoded, "round-trip mismatch in entry.txt"
 
+    # Filesystem-level check, distinct from the read-back assert above:
+    # the written file must be exactly 4 bytes on disk.
+    assert os.path.getsize(OUTPUT_PATH) == 4, "entry.txt must be 4 bytes"
+
 
 if __name__ == "__main__":
     main()
